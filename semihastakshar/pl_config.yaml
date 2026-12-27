@@ -1,0 +1,32 @@
+num_cycles: 7
+base_output_dir: ./outputs
+confidence_threshold: 0.95
+cleanup_intermediate: true
+max_pseudo_samples_per_cycle: 80000
+
+initial_checkpoint: ./checkpoints/parseq-epoch=110-step=129610-val_accuracy=84.0967-val_NED=96.4702/last.ckpt
+
+original_train_dir: ./data/train/real_imgnames
+unlabeled_lmdb_path: ./data/unlabeled_lmdb_final
+unlabeled_images_root: ./data/unlabeled_images
+
+original_val_dir: ./data/val
+original_test_dir: ./data/test
+test_lmdb_foldername: test          # ← folder name inside original_test_dir
+
+hydra_train_config_path: ./configs
+hydra_train_config_name: main
+
+train_overrides:
+  model: parseq
+  charset: telugu
+  dataset: real
+  trainer.max_epochs: 30
+  trainer.devices: 1
+
+min_epoch_for_selection: 15
+
+save_high_confidence_script: save_high_confidence_images.py
+convert_lmdb_script: convert_to_lmdb.py
+train_script: ../train.py
+test_script: ../test.py
